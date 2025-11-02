@@ -1,0 +1,49 @@
+/* Overrides ligeros para complementar styles.css */
+
+/* Asegura contraste adecuado en links del footer al hover */
+footer a:hover {
+  opacity: 0.9;
+}
+
+/* Quita borde interno que algunos navegadores agregan al iframe */
+.ratio iframe {
+  border: 0;
+}
+
+/* Ajuste responsivo de titulación dentro del banner en pantallas pequeñas */
+@media (max-width: 576px) {
+  .banner h1 {
+    font-size: 1.85rem;
+  }
+  .banner p.lead {
+    font-size: 1rem;
+  }
+}
+
+/* Estados de foco visibles para accesibilidad */
+a:focus,
+button:focus,
+.form-control:focus {
+  outline: 2px solid #d63384;
+  outline-offset: 2px;
+}
+
+/* Botones: ligera elevación al foco para teclado */
+button:focus-visible {
+  box-shadow: 0 0 0 0.35rem rgba(214, 51, 132, 0.25);
+}
+
+/* Tabla: mejora legibilidad en celdas densas */
+.table-dark td, .table-dark th {
+  vertical-align: middle;
+}
+
+/* Agenda: refuerzo visual del concierto próximo (clase ya usada por JS) */
+.list-group-item.proximo {
+  filter: brightness(1.1);
+  transform: scale(1.01);
+  transition: transform .2s ease, filter .2s ease;
+}
+
+/* Navbar: evita salto por cambio de ancho al abrir/cerrar */
+.navbar .navbar-brand { white-space: nowrap; }

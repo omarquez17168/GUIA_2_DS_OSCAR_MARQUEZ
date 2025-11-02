@@ -1,0 +1,117 @@
+// 0) Utilidad para convertir "dd/mm/yyyy" a Date
+function parseDMY(s) {
+  const [d, m, y] = s.split('/').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+// 1) Mensaje de bienvenida (alerta) solo la primera vez
+(function bienvenida() {
+  try {
+    if (!localStorage.getItem('bienvenida-ok')) {
+      alert('¡Bienvenid@ a oZ Musik Beat! 🎧');
+      localStorage.setItem('bienvenida-ok', '1');
+    }
+  } catch (_) {
+    // Si localStorage no está disponible, ignorar
+  }
+})();
+
+// 2) Contadores "Me gusta" (incremento ++ y persistencia)
+(function likes() {
+  const buttons = document.querySelectorAll('.btn-like');
+  if (!buttons.length) return;
+
+  buttons.forEach((btn) => {
+    const artista = btn.getAttribute('data-artista') || 'artista';
+    // clave segura para localStorage (sin espacios)
+    const key = `like-${artista.replace(/\s+/g, '_')}`;
+
+    let n = parseInt(localStorage.getItem(key) || '0', 10);
+    const numSpan = btn.querySelector('.like-num');
+    if (numSpan) numSpan.textContent = n;
+
+    btn.addEventListener('click', () => {
+      n++; // operador de incremento
+      localStorage.setItem(key, String(n));
+      if (numSpan) numSpan.textContent = n;
+      btn.classList.add('btn-like-pulse');          // efecto visual rápido
+      setTimeout(() => btn.classList.remove('btn-like-pulse'), 200);
+    });
+  });
+})();
+
+// 3) Validación de formulario con dominio institucional (if/else)
+(function validarFormulario() {
+  const form = document.querySelector('#suscribe form');
+  const email = document.querySelector('#email');
+  if (!form || !email) return;
+
+  form.addEventListener('submit', (e) => {
+    const val = email.value.trim().toLowerCase();
+    const dominioOK = val.endsWith('@universidadean.edu.co'); // relación/igualdad
+
+    if (!dominioOK) {
+      e.preventDefault();
+      e.stopPropagation();
+      alert('Usa tu correo institucional @universidadean.edu.co');
+      email.focus();
+    }
+
+    // Bootstrap validation UI
+    if (!form.checkValidity()) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    form.classList.add('was-validated');
+  });
+})();
+
+// 4) Resaltar el PRÓXIMO concierto (for, while, break)
+(function resaltarProximoConcierto() {
+  const lis = Array.from(document.querySelectorAll('#agenda .list-group-item'));
+  if (!lis.length) return;
+
+  const hoy = new Date();
+  let candidato = null;
+
+  for (let i = 0; i < lis.length; i++) {
+    const match = lis[i].textContent.match(/\d{2}\/\d{2}\/\d{4}/);
+    if (!match) continue;
+
+    const fecha = parseDMY(match[0]);
+    if (fecha > hoy) {
+      candidato = lis[i];
+      break; // primera fecha futura
+    }
+  }
+
+  if (candidato) {
+    candidato.classList.add('border', 'border-3', 'border-warning', 'shadow', 'proximo');
+    candidato.insertAdjacentHTML('beforeend', ' <strong>⬅ Próximo</strong>');
+    candidato.setAttribute('title', 'Próximo concierto en la agenda');
+  }
+})();
+
+/* 5) Reemplaza la miniatura por el iframe de YouTube al hacer clic */
+(function thumbsToIframe() {
+  const boxes = document.querySelectorAll('.video-thumb');
+  if (!boxes.length) return;
+
+  boxes.forEach((box) => {
+    box.addEventListener('click', () => {
+      const id = box.dataset.videoId;
+      const title = box.dataset.title || 'Video';
+      if (!id) return;
+
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`;
+      iframe.title = title;
+      iframe.setAttribute('allow',
+        'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      iframe.setAttribute('allowfullscreen', '');
+      iframe.setAttribute('frameborder', '0');
+
+      box.replaceChildren(iframe);
+    });
+  });
+})();

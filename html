@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" >
+  <meta name="viewport" content="width=device-width, initial-scale=1" >
+  <title>oZ Musik Beat — Descubrimientos Musicales</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Estilos propios -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">Descubre Nueva Música</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#descubrimientos">Descubrimientos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#estrenos">Estrenos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#agenda">Agenda</a></li>
+          <li class="nav-item"><a class="nav-link" href="#videos">Videos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#suscribe">Suscríbete</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Banner -->
+  <section class="banner text-center">
+    <div class="container">
+      <h1 class="display-5 fw-bold">oZ Musik Beat</h1>
+      <p class="lead">
+        🎧 Descubre Nueva Música es el lugar donde vibra la escena musical de Bogotá.
+        Aquí te enteras de los lanzamientos más frescos, los artistas que están rompiéndola y los conciertos que vienen a la ciudad.
+        ¡Conéctate, descubre nuevos sonidos y vive la música al máximo! 🎶✨
+      </p>
+      <a href="#descubrimientos" class="btn btn-primary">Música para tus oídos</a>
+    </div>
+  </section>
+</header>
+
+<main>
+  <!-- Descubrimientos -->
+  <section class="container my-5" id="descubrimientos">
+    <h2 class="mb-4 text-center">Descubrimientos Musicales</h2>
+
+    <div class="row g-4">
+      <!-- Card 1 -->
+      <div class="col-md-4">
+        <article class="card h-100">
+          <img src="Automatic.jpg" class="card-img-top img-fluid" alt="Portada del álbum 'Is It Now?' de Automatic">
+          <div class="card-body text-center">
+            <h3 class="h5 card-title">Automatic</h3>
+            <p class="card-text">Is It Now?</p>
+
+            <!-- Botón de Me gusta (valor se actualizará con JS y localStorage) -->
+            <button class="btn btn-sm btn-primary mt-2 btn-like" data-artista="Automatic">
+              Me gusta ❤️ (<span class="like-num">0</span>)
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="col-md-4">
+        <article class="card h-100">
+          <img src="taylor_swift.jpg" class="card-img-top img-fluid" alt="Arte promocional de Taylor Swift 'The Life of a Showgirl'">
+          <div class="card-body text-center">
+            <h3 class="h5 card-title">Taylor Swift</h3>
+            <p class="card-text">The Life of a Showgirl</p>
+
+            <button class="btn btn-sm btn-primary mt-2 btn-like" data-artista="Taylor Swift">
+              Me gusta ❤️ (<span class="like-num">0</span>)
+            </button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="col-md-4">
+        <article class="card h-100">
+          <img src="Doja_Cat-Vie.jpg" class="card-img-top img-fluid" alt="Portada 'Vie' de Doja Cat descendiendo con paracaídas amarillo">
+          <div class="card-body text-center">
+            <h3 class="h5 card-title">Doja Cat</h3>
+            <p class="card-text">Vie</p>
+
+            <button class="btn btn-sm btn-primary mt-2 btn-like" data-artista="Doja Cat">
+              Me gusta ❤️ (<span class="like-num">0</span>)
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estrenos -->
+  <section class="container my-5" id="estrenos">
+    <h2 class="mb-4 text-center">Estrenos Musicales</h2>
+    <div class="table-responsive">
+      <table class="table table-dark align-middle">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Artista</th>
+            <th>Álbum</th>
+            <th>Lanzamiento</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Taylor Swift</td><td>The Life of a Showgirl</td><td>03/10/2025</td></tr>
+          <tr><td>2</td><td>Automatic</td><td>Is It Now?</td><td>26/09/2025</td></tr>
+          <tr><td>3</td><td>Blood Orange</td><td>Essex Honey</td><td>29/08/2025</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Agenda -->
+  <section class="container my-5" id="agenda">
+    <h2 class="mb-4 text-center">Agenda de Conciertos</h2>
+    <ul class="list-group">
+      <li class="list-group-item">L'Impératrice — 29/10/2025 — Royal Center</li>
+      <li class="list-group-item">Páramo Celebra — 31/10/2025 — Chamorro Music Hall</li>
+      <li class="list-group-item">Morrissey — 22/11/2025 — Movistar Arena</li>
+      <li class="list-group-item">Dua Lipa — 28/11/2025 — Estadio El Campín</li>
+      <li class="list-group-item">Doja Cat — 15/02/2026 — Movistar Arena</li>
+    </ul>
+  </section>
+
+  <!-- Audio + Suscripción -->
+  <section class="container my-5" id="suscribe">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <h2 class="mb-3">Escucha una muestra</h2>
+        <audio controls class="w-100">
+          <source src="SpotiDown.App-Mind_Loaded_feat.Caroline_Polachek_Lorde_Mustafa-Blood_Orange.mp3" type="audio/mpeg">
+          Tu navegador no soporta el elemento de audio.
+        </audio>
+        <p class="mt-2 small text-muted">*Blood Orange - Mind Loaded _feat. Caroline Polachek_ Lorde _ Mustafa”.</p>
+      </div>
+
+      <div class="col-lg-6">
+        <h2 class="mb-3">Suscríbete</h2>
+        <form class="needs-validation" novalidate autocomplete="on">
+          <div class="mb-3">
+            <label for="nombre" class="form-label">Nombre</label>
+            <input id="nombre" name="nombre" type="text" class="form-control" placeholder="Tu nombre" required autofocus>
+            <div class="invalid-feedback">Por favor ingresa tu nombre.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="email" class="form-label">Correo institucional</label>
+            <input id="email" name="email" type="email" class="form-control" placeholder="tu@universidadean.edu.co" required>
+            <div class="invalid-feedback">Usa un correo válido.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="fecha" class="form-label">Fecha de tu próximo concierto</label>
+            <input id="fecha" name="fecha" type="date" class="form-control" required>
+            <div class="invalid-feedback">Selecciona una fecha.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="ciudad" class="form-label">Ciudad</label>
+            <input id="ciudad" name="ciudad" class="form-control" list="lista-ciudades" placeholder="Escribe para autocompletar">
+            <datalist id="lista-ciudades">
+              <option value="Bogotá">
+              <option value="Medellín">
+              <option value="Cali">
+            </datalist>
+          </div>
+
+          <button class="btn btn-success" type="submit">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Videos -->
+  <section class="container my-5" id="videos">
+    <h2 class="mb-4 text-center">Videos Destacados</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="ratio ratio-16x9">
+          <iframe src="https://www.youtube.com/embed/s3a4OQR-10M?si=q2OnwjDD0J8dYKRt" title="L'Impératrice - Video oficial" allowfullscreen></iframe>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="ratio ratio-16x9">
+          <iframe src="https://www.youtube.com/embed/Iso3pRYAH_c" title="Automatic - Video oficial" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="mt-5">
+  <p class="mb-1">&copy; 2025 oZ Musik Beat. Todos los derechos reservados.</p>
+  <nav aria-label="Redes sociales">
+    <a href="#" class="me-2">Facebook</a>
+    <a href="#" class="me-2">Instagram</a>
+    <a href="#">Twitter</a>
+  </nav>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- ===========================
+     Funcionalidad JavaScript
+     =========================== -->
+<script>
+// 0) Utilidad para convertir "dd/mm/yyyy" a Date
+function parseDMY(s) {
+  const [d, m, y] = s.split('/').map(Number);
+  return new Date(y, m - 1, d);
+}
+
+// 1) Mensaje de bienvenida (alerta) solo la primera vez
+(function bienvenida() {
+  if (!localStorage.getItem('bienvenida-ok')) {
+    alert('¡Bienvenid@ a oZ Musik Beat! 🎧');
+    localStorage.setItem('bienvenida-ok', '1');
+  }
+})();
+
+// 2) Contadores "Me gusta" (incremento ++ y persistencia)
+(function likes() {
+  document.querySelectorAll('.btn-like').forEach((btn) => {
+    const artista = btn.getAttribute('data-artista');
+    const key = `like-${artista}`;
+    let n = parseInt(localStorage.getItem(key) || '0', 10);
+    btn.querySelector('.like-num').textContent = n;
+
+    btn.addEventListener('click', () => {
+      n++; // operador de incremento
+      localStorage.setItem(key, String(n));
+      btn.querySelector('.like-num').textContent = n;
+      btn.classList.add('btn-like-pulse');          // efecto visual rápido
+      setTimeout(() => btn.classList.remove('btn-like-pulse'), 200);
+    });
+  });
+})();
+
+// 3) Validación de formulario con dominio institucional (if/else)
+(function validarFormulario() {
+  const form = document.querySelector('#suscribe form');
+  const email = document.querySelector('#email');
+
+  form.addEventListener('submit', (e) => {
+    const val = email.value.trim().toLowerCase();
+    const dominioOK = val.endsWith('@universidadean.edu.co'); // relación/igualdad
+
+    if (!dominioOK) {
+      e.preventDefault();
+      e.stopPropagation();
+      alert('Usa tu correo institucional @universidadean.edu.co');
+      email.focus();
+    }
+
+    // Bootstrap validation UI
+    if (!form.checkValidity()) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    form.classList.add('was-validated');
+  });
+})();
+
+// 4) Resaltar el PRÓXIMO concierto (for, while, break)
+(function resaltarProximoConcierto() {
+  const lis = Array.from(document.querySelectorAll('#agenda .list-group-item'));
+  const hoy = new Date();
+  let candidato = null;
+
+  for (let i = 0; i < lis.length; i++) {
+    const match = lis[i].textContent.match(/\d{2}\/\d{2}\/\d{4}/);
+    if (!match) continue;
+
+    const fecha = parseDMY(match[0]);
+    if (fecha > hoy) {
+      candidato = lis[i];
+      break; // primera fecha futura
+    }
+  }
+
+  if (candidato) {
+    candidato.classList.add('border', 'border-3', 'border-warning', 'shadow', 'proximo');
+    candidato.insertAdjacentHTML('beforeend', ' <strong>⬅ Próximo</strong>');
+    candidato.setAttribute('title', 'Próximo concierto en la agenda');
+  }
+})();
+</script>
+</body>
+</html>
